@@ -48,6 +48,70 @@ body {
   flex-shrink: 0;
 }
 
+
+/* ==========================================================================
+   FIX SCROLL ORIZZONTALE MOBILE (iOS Safari / Chrome)
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.main-internal,
+.internal-grid-2,
+.internal-grid-3,
+.brutal-card,
+.brutal-card > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Manda a capo i domini lunghi (es. WWW.STUDIODIRESTAUROSANGUANINI.IT) senza allargare la card */
+.brutal-card h3 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Riduce lo spostamento orizzontale dell'hover su schermi stretti per evitare sbordi */
+@media (max-width: 768px) {
+  .brutal-card {
+    padding: 1.25rem;
+  }
+
+  .brutal-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .theme-cyan .brutal-card:hover,
+  .theme-cyan .brutal-card.is-inview {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0px var(--cyan);
+  }
+
+  .theme-magenta .brutal-card:hover,
+  .theme-magenta .brutal-card.is-inview {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0px var(--magenta);
+  }
+
+  .theme-yellow .brutal-card:hover,
+  .theme-yellow .brutal-card.is-inview {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0px var(--yellow);
+  }
+
+  .theme-key .brutal-card:hover,
+  .theme-key .brutal-card.is-inview {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0px var(--black);
+  }
+}
+
+
+
+
+
 /* ==========================================================================
    DIMENSIONI LOGO & NAVBAR ELITE (CORE •)
    ========================================================================== */
