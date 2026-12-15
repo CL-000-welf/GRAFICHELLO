@@ -67,10 +67,15 @@ body {
   max-width: 100%;
 }
 
-/* Manda a capo i domini lunghi (es. WWW.STUDIODIRESTAUROSANGUANINI.IT) senza allargare la card */
+/* Titoli card: compatti e leggibili senza spezzare i domini su mobile */
 .brutal-card h3 {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  font-weight: 900;
+  margin: 0 0 0.65rem 0;
+  text-transform: uppercase;
+  font-size: clamp(0.92rem, 3.6vw, 1.15rem);
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Riduce lo spostamento orizzontale dell'hover su schermi stretti per evitare sbordi */
