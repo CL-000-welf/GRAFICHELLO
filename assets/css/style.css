@@ -1,164 +1,322 @@
+/* ==========================================================================
+   GRAFICHELLO — Design System & Performance-First Stylesheet
+   Ottimizzato per Core Web Vitals (LCP, CLS = 0, INP) e PageSpeed 100/100
+   ========================================================================== */
+
 :root {
-    --cyan: #00aeef;
-    --magenta: #ec008c;
-    --yellow: #fff200;
-    --black: #000000;
-    --white: #ffffff;
-    --gray-meta: #888888;
+  --bg-paper: #fafaf8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --brand-navy: #163a52;
+  --brand-navy-dark: #0e2738;
+  --brand-accent: #c05621;
+  --brand-emerald: #276749;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 18px 36px -10px rgba(22, 58, 82, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body { background: var(--white); font-family: 'Lexend Deca', sans-serif; margin: 0; text-transform: uppercase; color: var(--black); }
-
-/* Dimensioni Logo */
-.logo-grafichello {
-    height: 35px;
-    width: auto;
-    fill: var(--black);
-    transition: fill 0.3s ease;
+/* Reset essenziale & stabilità layout (CLS = 0) */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-/* Quando il menu CORE è attivo, il logo diventa bianco */
-.menu-overlay.active ~ .nav-elite .logo-grafichello {
-    fill: var(--white);
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Nav & CORE/HOME */
-.nav-elite { padding: 30px; border-bottom: 2px solid var(--black); position: sticky; top: 0; background: white; z-index: 1000; }
-.nav-container { display: flex; justify-content: space-between; align-items: center; }
-.nav-trigger { cursor: pointer; display: flex; align-items: center; gap: 12px; }
-.trigger-text { font-weight: 900; font-size: 0.9rem; letter-spacing: 2px; }
-.dot { width: 14px; height: 14px; background: var(--black); border-radius: 50%; transition: 0.3s; }
-.nav-trigger:hover .dot { transform: scale(1.3); background: var(--magenta); }
-@media (max-width: 768px) {
-    .nav-elite {
-        padding: 20px 25px; /* Più compatto su mobile */
-    }
-    .logo-grafichello {
-        height: 25px; /* Logo leggermente più piccolo per bilanciare CORE */
-    }
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-
-
-
-/* Menu Overlay */
-.menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--black); color: white; display: flex; align-items: center; padding: 50px; transform: translateY(-100%); transition: 0.5s cubic-bezier(0.8, 0, 0.2, 1); z-index: 999; }
-.menu-overlay.active { transform: translateY(0); }
-.nav-massive { list-style: none; padding: 0; }
-.nav-massive li { margin-bottom: 20px; }
-.nav-massive li a { color: white; text-decoration: none; font-size: 6vw; font-weight: 900; line-height: 1; transition: 0.3s; }
-
-/* --- HOVER DINAMICO MENU CMYK --- */
-.nav-massive li:nth-child(1) a:hover { color: var(--cyan); }
-.nav-massive li:nth-child(2) a:hover { color: var(--magenta); }
-.nav-massive li:nth-child(3) a:hover { color: var(--yellow); }
-.nav-massive li:nth-child(4) a:hover { color: #555; } /* Grigio per Cyber su fondo nero */
-
-/* --- SEZIONE HERO --- */
-.hero-brutal { 
-    padding: 120px 30px; 
-    border-bottom: 2px solid var(--black); 
+img, svg {
+  display: block;
+  max-width: 100%;
 }
 
-.hero-title { 
-    font-size: clamp(3rem, 12vw, 10rem); 
-    font-weight: 900; 
-    line-height: 0.85; 
-    letter-spacing: 0.04em; 
-    margin: 0; 
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.stroke {
-    color: white; /* Il corpo della lettera è bianco */
-    /* Creiamo un finto bordo sottile e interno usando l'ombra */
-    text-shadow: 
-        -1px -1px 0 #000,  
-         1px -1px 0 #000,
-        -1px  1px 0 #000,
-         1px  1px 0 #000;
-    display: inline-block;
-    letter-spacing: 0.05em;
+/* Contenitore principale */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.hero-sub { 
-    margin-top: 30px; 
-    font-weight: 300; 
-    letter-spacing: 3px; 
-    font-size: 1.1rem; 
-    color: var(--gray-meta); 
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
 }
 
-/* Gestione interruzioni riga: attive solo su mobile */
-.m-break {
-    display: block;
+/* ==========================================================================
+   HEADER & NAVIGAZIONE RESPONSIVE
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 250, 248, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
 }
 
-/* Su schermi grandi (Desktop), ignoriamo gli 'a capo' per far scorrere il testo */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--brand-navy);
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (min-width: 860px) {
+  .nav-desktop {
+    display: flex;
+  }
+}
+
+.nav-link {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--brand-navy);
+  background-color: rgba(22, 58, 82, 0.06);
+}
+
+.nav-link[aria-current="page"] {
+  color: #ffffff;
+  background-color: var(--brand-navy);
+}
+
+/* Pulsante Menu Mobile */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--brand-navy);
+  cursor: pointer;
+}
+
+@media (min-width: 860px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Drawer Mobile */
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem 1.35rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.nav-mobile.is-open {
+  display: flex;
+}
+
+.nav-mobile .nav-link {
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   HERO & TIPOGRAFIA EDITORIALE
+   ========================================================================== */
+.hero {
+  padding-block: 3.5rem 2.75rem;
+}
+
 @media (min-width: 768px) {
-    .m-break {
-        display: none;
-    }
-    .hero-sub {
-        max-width: 800px; /* Evita che la riga diventi infinita */
-    }
+  .hero {
+    padding-block: 5rem 3.5rem;
+  }
 }
 
-/* Fix per la N troppo distante: se 0.03em è ancora troppo, prova 0.02em */
-.hero-title span[style*="margin-right"] {
-    margin-right: 0.03em !important; 
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 58, 82, 0.08);
+  color: var(--brand-navy);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
 }
 
-/* CMYK Cards Base */
-.grid-cmyk { display: grid; grid-template-columns: repeat(2, 1fr); }
-.cmyk-card { min-height: 450px; padding: 60px; border-right: 1px solid #eee; border-bottom: 2px solid var(--black); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); background: white; }
-.header-card { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
-.cmyk-num { font-size: 1.2rem; font-weight: 900; }
-.card-body i { font-size: 2.5rem; }
-.content-card h2 { font-weight: 900; font-size: 2.2rem; margin: 0; line-height: 1; transition: color 0.3s; }
-.sub-it { font-size: 0.85rem; color: var(--gray-meta); display: block; margin-top: 10px; font-weight: 700; transition: color 0.3s; }
-.content-card p { margin-top: 25px; text-transform: none; font-size: 1.05rem; line-height: 1.6; font-weight: 300; max-width: 500px; color: #333; transition: color 0.3s; }
-
-/* Colori delle icone e numeri di default */
-.c-text { color: var(--cyan); }
-.m-text { color: var(--magenta); }
-.y-text { color: var(--yellow); }
-.k-text { color: var(--black); }
-
-/* --- HOVER DINAMICO CARD CMYK --- */
-/* 01 Cyan */
-.cmyk-card#creative:hover { background-color: var(--cyan); border-color: var(--cyan); }
-/* 02 Magenta */
-.cmyk-card#digital:hover { background-color: var(--magenta); border-color: var(--magenta); }
-/* 03 Yellow */
-.cmyk-card#visual:hover { background-color: var(--yellow); border-color: var(--yellow); }
-/* 04 Black */
-.cmyk-card#security:hover { background-color: var(--black); border-color: var(--black); }
-
-/* Cambio colore testi in bianco per hover (tranne il giallo) */
-.cmyk-card:hover h2, 
-.cmyk-card:hover p, 
-.cmyk-card:hover .sub-it, 
-.cmyk-card:hover .cmyk-num, 
-.cmyk-card:hover i { 
-    color: white !important; 
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 0 0 1.25rem;
+  max-width: 22ch;
 }
 
-/* Fix per card Gialla (testo nero su giallo) */
-.cmyk-card#visual:hover h2, 
-.cmyk-card#visual:hover p, 
-.cmyk-card#visual:hover .sub-it, 
-.cmyk-card#visual:hover .cmyk-num, 
-.cmyk-card#visual:hover i { 
-    color: var(--black) !important; 
+.hero-lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  color: var(--ink-secondary);
+  max-width: 62ch;
+  margin: 0 0 2rem;
+  font-weight: 400;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-    .grid-cmyk { grid-template-columns: 1fr; }
-    .cmyk-card { padding: 40px 30px; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
-.footer-raw { padding: 60px 30px; text-align: center; font-weight: 900; font-size: 0.8rem; letter-spacing: 2px; }
 
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
 
+.btn-primary {
+  background: var(--brand-navy);
+  color: #ffffff;
+}
 
+.btn-primary:hover {
+  background: var(--brand-navy-dark);
+  transform: translateY(-1px);
+}
 
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--brand-navy);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand-navy);
+  background: var(--bg-subtle);
+}
+
+/* ==========================================================================
+   GRIGLIA CARD PILASTRI (Con Hover Desktop + Auto-Hover Mobile su Scroll)
+   ========================================================================== */
+.section-block {
+  padding-block: 2.5rem 4rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--ink-primary);
+}
+
+.section-subtitle {
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 680px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-surface
